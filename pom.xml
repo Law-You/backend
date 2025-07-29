@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.lawyou</groupId>
-	<artifactId>dashboard</artifactId>
+	<artifactId>lawyou-dashboard</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>dashboard</name>
-	<description>Dashboard for Law You Application</description>
+	<name>lawyou-dashboard</name>
+	<description>LawYou Dashboard Application</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -41,8 +41,8 @@
 		</dependency>
 
 		<dependency>
-			<groupId>com.h2database</groupId>
-			<artifactId>h2</artifactId>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 
