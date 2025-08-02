@@ -1,12 +1,12 @@
 package com.lawyou.dashboard.model.DAO;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.*;
 
 import java.time.LocalDateTime;
-@AllArgsConstructor
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
 @Entity
 @Table(name = "employee_master")
 public class EmployeeMasterDao {
@@ -39,22 +39,9 @@ public class EmployeeMasterDao {
     @Column(name = "role_master_id")
     private Integer roleMasterId;
 
-    @PrePersist
-    public void onCreate() {
-        createdDatetime = LocalDateTime.now();
-    }
+    @Column(name = "password")
+    private String password;
 
-    @PreUpdate
-    public void onUpdate() {
-        updatedDatetime = LocalDateTime.now();
-    }
 
-    // Explicit getters and setters for id field
-    public Integer getId() {
-        return id;
-    }
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
 }

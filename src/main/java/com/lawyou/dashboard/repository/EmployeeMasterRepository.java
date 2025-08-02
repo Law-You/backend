@@ -6,9 +6,6 @@ import java.util.Optional;
 
 public interface EmployeeMasterRepository {
     EmployeeMasterDao save(EmployeeMasterDao employee);
-    Optional<EmployeeMasterDao> findById(Integer id);
-    List<EmployeeMasterDao> findAll();
-    void deleteById(Integer id);
-    boolean existsById(Integer id);
-    long count();
-} 
+    boolean existsByEmail(String email);
+    boolean existsByMobileNumber(String mobileNumber);
+}

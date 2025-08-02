@@ -1,8 +1,10 @@
 package com.lawyou.dashboard.controller;
 
-import com.lawyou.dashboard.model.DAO.EmployeeMasterDao;
+import com.lawyou.dashboard.model.DTO.Request.EmployeeAddRequest;
+import com.lawyou.dashboard.model.DTO.Response.BaseResponse;
 import com.lawyou.dashboard.model.DTO.Response.EmployeeNameAddResponse;
 import com.lawyou.dashboard.service.EmployeeMasterService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,8 +18,11 @@ public class EmployeeController {
     private EmployeeMasterService employeeMasterService;
 
     @PostMapping("/add")
-    public ResponseEntity<EmployeeNameAddResponse> addEmployee(@RequestBody EmployeeMasterDao employee) {
-        EmployeeNameAddResponse response = employeeMasterService.addEmployee(employee);
-        return ResponseEntity.ok(response);
+    public BaseResponse<EmployeeNameAddResponse> addEmployee(
+            HttpServletRequest request, 
+            @RequestBody EmployeeAddRequest employeeAddRequest) {
+        
+        EmployeeNameAddResponse response = employeeMasterService.addEmployee(employeeAddRequest);
+        return new BaseResponse<>("SUCCESS", 200, "SUCCESS", response);
     }
 } 

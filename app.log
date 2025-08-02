@@ -128,3 +128,88 @@ Hibernate:
 2025-07-29T21:32:21.864+05:30 DEBUG 12714 --- [lawyou-dashboard] [nio-8080-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [EmployeeNameAddResponse(response=Employee added successfully, addedDetails=EmployeeMasterDao(id=1, n (truncated)...]
 2025-07-29T21:32:21.868+05:30 DEBUG 12714 --- [lawyou-dashboard] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
 2025-07-29T21:43:27.425+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=51s249ms).
+2025-07-29T22:04:47.683+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m20s222ms).
+2025-07-29T22:15:48.374+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m30s681ms).
+2025-07-29T22:26:24.582+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m36s209ms).
+2025-07-29T22:37:23.498+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m28s912ms).
+2025-07-29T22:47:56.803+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s305ms).
+2025-07-29T22:59:02.063+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m35s230ms).
+2025-07-29T23:09:34.786+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m32s722ms).
+2025-07-29T23:20:37.483+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m32s652ms).
+2025-07-29T23:31:42.262+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m34s769ms).
+2025-07-29T23:42:16.049+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s789ms).
+2025-07-29T23:48:54.656+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=6m8s601ms).
+2025-07-29T23:59:30.349+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m35s692ms).
+2025-07-30T00:10:32.441+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m32s84ms).
+2025-07-30T00:21:05.455+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s14ms).
+2025-07-30T00:32:10.552+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m35s83ms).
+2025-07-30T00:43:16.018+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m35s466ms).
+2025-07-30T00:49:43.531+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=6m27s513ms).
+2025-07-30T01:00:46.383+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m32s834ms).
+2025-07-30T01:11:19.410+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s27ms).
+2025-07-30T01:22:20.255+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m30s832ms).
+2025-07-30T01:32:56.608+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m36s354ms).
+2025-07-30T01:43:58.813+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m32s211ms).
+2025-07-30T01:54:59.557+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m30s735ms).
+2025-07-30T02:05:33.305+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s748ms).
+2025-07-30T02:16:35.000+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m31s683ms).
+2025-07-30T02:27:08.506+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s506ms).
+2025-07-30T02:38:11.798+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s283ms).
+2025-07-30T02:48:46.299+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m34s501ms).
+2025-07-30T02:59:50.649+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m34s340ms).
+2025-07-30T03:10:55.995+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m35s329ms).
+2025-07-30T03:21:32.362+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m36s365ms).
+2025-07-30T03:32:35.637+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s249ms).
+2025-07-30T03:43:07.962+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m32s326ms).
+2025-07-30T03:54:12.926+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m34s948ms).
+2025-07-30T04:04:46.892+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s966ms).
+2025-07-30T04:15:49.206+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m32s302ms).
+2025-07-30T04:26:50.366+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m31s145ms).
+2025-07-30T04:37:23.864+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s497ms).
+2025-07-30T04:46:34.654+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8m40s778ms).
+2025-07-30T04:57:08.608+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s956ms).
+2025-07-30T05:08:13.607+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m34s992ms).
+2025-07-30T05:18:44.037+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m30s430ms).
+2025-07-30T05:29:47.238+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s189ms).
+2025-07-30T05:40:48.123+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m30s878ms).
+2025-07-30T05:51:23.665+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m35s541ms).
+2025-07-30T06:12:28.675+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=20m34s991ms).
+2025-07-30T06:23:29.521+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m30s842ms).
+2025-07-30T06:34:30.135+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m30s608ms).
+2025-07-30T06:45:03.364+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s230ms).
+2025-07-30T06:47:34.090+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m713ms).
+2025-07-30T06:58:09.483+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m35s393ms).
+2025-07-30T07:09:10.966+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m31s476ms).
+2025-07-30T07:19:43.322+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m32s357ms).
+2025-07-30T07:30:45.750+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m32s405ms).
+2025-07-30T07:41:52.841+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m37s75ms).
+2025-07-30T07:48:21.709+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=6m28s868ms).
+2025-07-30T07:59:23.964+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m32s244ms).
+2025-07-30T08:09:58.667+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m34s704ms).
+2025-07-30T08:20:59.467+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m30s785ms).
+2025-07-30T08:31:29.967+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m30s500ms).
+2025-07-30T08:42:34.556+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m34s581ms).
+2025-07-30T08:49:39.463+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=6m34s898ms).
+2025-07-30T09:00:15.752+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m36s290ms).
+2025-07-30T09:11:19.421+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s657ms).
+2025-07-30T09:21:52.610+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m33s190ms).
+2025-07-30T09:30:44.861+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8m22s241ms).
+2025-07-30T09:42:00.454+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=11m15s594ms).
+2025-07-30T09:50:39.269+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7m2s832ms).
+2025-07-30T10:22:13.196+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=31m33s927ms).
+2025-07-30T11:22:41.115+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=51m27s871ms).
+2025-07-30T11:27:10.770+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m29s654ms).
+2025-07-30T11:43:29.038+05:30  WARN 12714 --- [lawyou-dashboard] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m18s130ms).
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14:52 h
+[INFO] Finished at: 2025-07-30T12:24:16+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:3.5.3:run (default-cli) on project lawyou-dashboard: Process terminated with exit code: 137 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
