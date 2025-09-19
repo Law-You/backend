@@ -1,12 +1,11 @@
 package com.lawyou.dashboard.controller;
 
-import com.lawyou.dashboard.model.DTO.Request.EmployeeAddRequest;
-import com.lawyou.dashboard.model.DTO.Response.BaseResponse;
-import com.lawyou.dashboard.model.DTO.Response.EmployeeNameAddResponse;
+import com.lawyou.dashboard.model.dto.Request.EmployeeAddRequest;
+import com.lawyou.dashboard.model.dto.Response.BaseResponse;
+import com.lawyou.dashboard.model.dto.Response.EmployeeNameAddResponse;
 import com.lawyou.dashboard.service.EmployeeMasterService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

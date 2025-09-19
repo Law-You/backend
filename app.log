@@ -65,7 +65,7 @@
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2025-07-29T21:31:36.364+05:30  INFO 12714 --- [lawyou-dashboard] [           main] o.h.m.i.EntityInstantiatorPojoStandard   : HHH000182: No default (no-argument) constructor for class: com.lawyou.dashboard.model.DAO.EmployeeMasterDao (class must be instantiated by Interceptor)
+2025-07-29T21:31:36.364+05:30  INFO 12714 --- [lawyou-dashboard] [           main] o.h.m.i.EntityInstantiatorPojoStandard   : HHH000182: No default (no-argument) constructor for class: com.lawyou.dashboard.model.dao.EmployeeMasterDao (class must be instantiated by Interceptor)
 2025-07-29T21:31:36.444+05:30  INFO 12714 --- [lawyou-dashboard] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
 2025-07-29T21:31:36.471+05:30  INFO 12714 --- [lawyou-dashboard] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
 2025-07-29T21:31:36.594+05:30  WARN 12714 --- [lawyou-dashboard] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning

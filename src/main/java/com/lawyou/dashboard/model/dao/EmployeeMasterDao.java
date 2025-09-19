@@ -1,4 +1,4 @@
-package com.lawyou.dashboard.model.DAO;
+package com.lawyou.dashboard.model.dao;
 
 import jakarta.persistence.*;
 import lombok.*;

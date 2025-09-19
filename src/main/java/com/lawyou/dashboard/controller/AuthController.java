@@ -1,28 +1,24 @@
 package com.lawyou.dashboard.controller;
 
-import org.springframework.http.ResponseEntity;
+import com.lawyou.dashboard.model.dto.Request.AuthRequest;
+import com.lawyou.dashboard.model.dto.Response.AuthResponse;
+import com.lawyou.dashboard.model.dto.Response.BaseResponse;
+import com.lawyou.dashboard.service.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import java.util.HashMap;
-import java.util.Map;
 
 @RestController
-@RequestMapping("/api/auth")
-@CrossOrigin(origins = "*")
+@RequiredArgsConstructor
+@RequestMapping("/auth")
 public class AuthController {
 
+    private final AuthService authService;
+
     @PostMapping("/login")
-    public ResponseEntity<Map<String, String>> login(@RequestBody Map<String, String> credentials) {
-        String username = credentials.get("username");
-        String password = credentials.get("password");
-        
-        Map<String, String> response = new HashMap<>();
-        if ("admin".equals(username) && "password".equals(password)) {
-            response.put("token", "dummy-jwt-token");
-            response.put("message", "Login successful");
-            return ResponseEntity.ok(response);
-        } else {
-            response.put("error", "Invalid username or password");
-            return ResponseEntity.status(401).body(response);
-        }
+    public BaseResponse<AuthResponse> login(HttpServletRequest request, @RequestBody AuthRequest authRequest) {
+        return new BaseResponse<>("SUCCESS", 200, "SUCCESS", authService.validateLogin(authRequest));
     }
+
+
 } 

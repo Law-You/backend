@@ -1,4 +1,4 @@
-package com.lawyou.dashboard.model.DTO.Request;
+package com.lawyou.dashboard.model.dto.Request;
 
 
 import com.fasterxml.jackson.annotation.JsonFormat;

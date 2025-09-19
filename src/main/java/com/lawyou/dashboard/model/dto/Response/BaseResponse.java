@@ -1,4 +1,4 @@
-package com.lawyou.dashboard.model.DTO.Response;
+package com.lawyou.dashboard.model.dto.Response;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;

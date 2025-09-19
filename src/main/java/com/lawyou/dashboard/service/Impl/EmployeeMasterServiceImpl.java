@@ -1,16 +1,14 @@
 package com.lawyou.dashboard.service.Impl;
 
-import com.lawyou.dashboard.model.DAO.EmployeeMasterDao;
-import com.lawyou.dashboard.model.DTO.Request.EmployeeAddRequest;
-import com.lawyou.dashboard.model.DTO.Response.EmployeeNameAddResponse;
+import com.lawyou.dashboard.model.dao.EmployeeMasterDao;
+import com.lawyou.dashboard.model.dto.Request.EmployeeAddRequest;
+import com.lawyou.dashboard.model.dto.Response.EmployeeNameAddResponse;
 import com.lawyou.dashboard.repository.EmployeeMasterRepository;
 import com.lawyou.dashboard.service.EmployeeMasterService;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.Objects;
 
 @Service
 public class EmployeeMasterServiceImpl implements EmployeeMasterService {

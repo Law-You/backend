@@ -1,0 +1,18 @@
+package com.lawyou.dashboard.model.dto.Response;
+
+import lombok.*;
+
+import java.util.List;
+import java.util.Map;
+
+@Builder
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
+public class AuthResponse {
+    private Map<String, String> authMetaData;
+    private List<String> roleList;
+    private List<String> permissionList;
+    private String userName;
+}

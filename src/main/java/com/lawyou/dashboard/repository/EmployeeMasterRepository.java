@@ -1,8 +1,6 @@
 package com.lawyou.dashboard.repository;
 
-import com.lawyou.dashboard.model.DAO.EmployeeMasterDao;
-import java.util.List;
-import java.util.Optional;
+import com.lawyou.dashboard.model.dao.EmployeeMasterDao;
 
 public interface EmployeeMasterRepository {
     EmployeeMasterDao save(EmployeeMasterDao employee);

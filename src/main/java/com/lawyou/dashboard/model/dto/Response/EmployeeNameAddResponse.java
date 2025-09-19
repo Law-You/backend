@@ -1,6 +1,6 @@
-package com.lawyou.dashboard.model.DTO.Response;
+package com.lawyou.dashboard.model.dto.Response;
 
-import com.lawyou.dashboard.model.DAO.EmployeeMasterDao;
+import com.lawyou.dashboard.model.dao.EmployeeMasterDao;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

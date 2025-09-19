@@ -1,7 +1,7 @@
 package com.lawyou.dashboard.repository.Impl;
 
 import com.lawyou.dashboard.exception.ResponseException;
-import com.lawyou.dashboard.model.DAO.EmployeeMasterDao;
+import com.lawyou.dashboard.model.dao.EmployeeMasterDao;
 import com.lawyou.dashboard.repository.EmployeeMasterRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
