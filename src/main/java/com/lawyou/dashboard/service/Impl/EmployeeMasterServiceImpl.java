@@ -1,5 +1,6 @@
 package com.lawyou.dashboard.service.Impl;
 
+import com.lawyou.dashboard.exception.ResponseException;
 import com.lawyou.dashboard.model.DAO.EmployeeMasterDao;
 import com.lawyou.dashboard.model.DTO.Request.EmployeeAddRequest;
 import com.lawyou.dashboard.model.DTO.Response.EmployeeNameAddResponse;
@@ -22,33 +23,33 @@ public class EmployeeMasterServiceImpl implements EmployeeMasterService {
     public EmployeeNameAddResponse addEmployee(EmployeeAddRequest request) {
         // Validate request
         if (request == null) {
-            return new EmployeeNameAddResponse("Request cannot be null", null);
+            throw new ResponseException("Request cannot be null", null);
         }
 
         // Validate required fields
         if (request.getName() == null || request.getName().trim().isEmpty()) {
-            return new EmployeeNameAddResponse("Employee name is required", null);
+            throw new ResponseException("Employee name is required");
         }
 
         if (request.getMobileNumber() == null || request.getMobileNumber().trim().isEmpty()) {
-            return new EmployeeNameAddResponse("Mobile number is required", null);
+            throw new ResponseException("Mobile number is required", null);
         }
 
         if (request.getEmail() == null || request.getEmail().trim().isEmpty()) {
-            return new EmployeeNameAddResponse("Email is required", null);
+            throw new ResponseException("Email is required", null);
         }
 
         if (request.getRoleMasterId() == null) {
-            return new EmployeeNameAddResponse("Role ID is required", null);
+            throw new ResponseException("Role ID is required", null);
         }
 
         // Check if employee with same email or mobile already exists
         if (employeeMasterRepository.existsByEmail(request.getEmail())) {
-            return new EmployeeNameAddResponse("Employee with this email already exists", null);
+            throw new ResponseException("Employee with this email already exists", null);
         }
 
         if (employeeMasterRepository.existsByMobileNumber(request.getMobileNumber())) {
-            return new EmployeeNameAddResponse("Employee with this mobile number already exists", null);
+            throw new ResponseException("Employee with this mobile number already exists", null);
         }
 
         try {
@@ -74,7 +75,7 @@ public class EmployeeMasterServiceImpl implements EmployeeMasterService {
             return new EmployeeNameAddResponse("Employee added successfully", savedEmployee);
             
         } catch (Exception e) {
-            return new EmployeeNameAddResponse("Error adding employee: " + e.getMessage(), null);
+            throw new ResponseException("Error adding employee: " + e.getMessage(), null);
         }
     }
 }
