@@ -12,7 +12,7 @@ import java.util.Map;
 @ToString
 public class AuthResponse {
     private Map<String, String> authMetaData;
-    private List<String> roleList;
+    private List<String> rolesList;
     private List<String> permissionList;
     private String userName;
 }
