@@ -27,22 +27,22 @@ public class Users {
     @Column(name = "user_name")
     private String userName;
     @Column(name = "geo_location_id")
-    private Long geoLocationId;
+    private Integer geoLocationId;
     @Column(name = "employee_id")
-    private Long employeeId;
+    private String employeeId;
     private String password;
     private String email;
     @Convert(converter = LongListConverter.class)
     @Column(name = "role_ids")
-    private List<Long> roleIds;
+    private List<Long> roles;
     @Column(name = "created_timestamp")
     private Long createdTimestamp;
     @Column(name = "updated_timestamp")
     private Long updatedTimestamp;
     @Column(name = "created_by")
-    private String createdBy;
+    private Integer createdBy;
     @Column(name = "updated_by")
-    private String updatedBy;
+    private Integer updatedBy;
     @Column(name = "application_source")
     private String applicationSource;
     @Column(name = "is_active")
