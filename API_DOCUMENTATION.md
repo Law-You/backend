@@ -16,11 +16,12 @@ Currently, the API uses header-based authentication:
 ## Database Structure
 
 ### Tables Created
-1. **users** - Stores user information (clients, lawyers, students)
+1. **lawyou_users** - Stores user information (clients, lawyers, students)
 2. **legal_cases** - Stores case postings by clients
 3. **bids** - Stores bids submitted by lawyers on cases
-4. **bookings** - Stores booking information when client selects a lawyer
-5. **payments** - Stores payment transactions
+4. **bookings** - Stores booking information when client selects a lawyer (bid-based)
+5. **consultations** - Stores direct consultation bookings with lawyers
+6. **payments** - Stores payment transactions
 
 ## API Endpoints
 
@@ -222,7 +223,191 @@ GET /api/cases?caseType=PROPERTY&city=New York
 
 ---
 
-### 4. Payment Management
+### 4. Lawyer Discovery
+
+#### Get All Available Lawyers
+**GET** `/api/lawyers`
+
+Returns all active lawyers in the market.
+
+**Response:**
+```json
+{
+  "status": "SUCCESS",
+  "statusCode": 200,
+  "message": "Lawyers retrieved successfully",
+  "response": [
+    {
+      "id": 2,
+      "email": "jane@lawyer.com",
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "phoneNumber": "+1234567890",
+      "city": "New York",
+      "state": "NY",
+      "country": "USA",
+      "address": "123 Law Street",
+      "barNumber": "BAR123456",
+      "specialization": "Family Law, Property Law",
+      "isVerified": true,
+      "rating": 4.5,
+      "totalCases": 25,
+      "isActive": true,
+      "fullName": "Jane Smith",
+      "location": "New York, NY, USA"
+    }
+  ]
+}
+```
+
+#### Get Verified Lawyers
+**GET** `/api/lawyers/verified`
+
+Returns only verified lawyers.
+
+#### Get Lawyer by ID
+**GET** `/api/lawyers/{lawyerId}`
+
+Returns detailed information about a specific lawyer.
+
+#### Search Lawyers
+**GET** `/api/lawyers/search?city=...&state=...&specialization=...&isVerified=...`
+
+**Query Parameters:**
+- `city` (optional): Filter by city
+- `state` (optional): Filter by state
+- `specialization` (optional): Filter by specialization (partial match)
+- `isVerified` (optional): Filter by verification status (true/false)
+
+**Example:**
+```
+GET /api/lawyers/search?city=New York&specialization=family&isVerified=true
+```
+
+#### Get Lawyers by City
+**GET** `/api/lawyers/city/{city}`
+
+Returns all lawyers in a specific city.
+
+#### Get Lawyers by Specialization
+**GET** `/api/lawyers/specialization/{specialization}`
+
+Returns all lawyers with a specific specialization.
+
+---
+
+### 5. Direct Consultation Booking
+
+#### Book a Consultation
+**POST** `/api/consultations`
+
+Book a direct consultation with a lawyer without posting a case or waiting for bids.
+
+**Headers:**
+- `X-User-Id`: Client ID
+
+**Request Body:**
+```json
+{
+  "lawyerId": 2,
+  "consultationType": "VIDEO_CALL",
+  "amount": 200.0,
+  "scheduledDate": "2025-02-01T14:00:00",
+  "durationMinutes": 60,
+  "meetingLocation": null,
+  "clientNotes": "Need consultation about property dispute"
+}
+```
+
+**Consultation Types:**
+- `VIDEO_CALL` - Video consultation
+- `PHONE_CALL` - Phone consultation
+- `IN_PERSON` - In-person meeting
+- `CHAT` - Text-based chat consultation
+
+**Response:**
+```json
+{
+  "status": "SUCCESS",
+  "statusCode": 200,
+  "message": "Consultation booked successfully",
+  "response": {
+    "id": 1,
+    "clientId": 1,
+    "clientName": "John Doe",
+    "clientEmail": null,
+    "clientPhone": null,
+    "lawyerId": 2,
+    "lawyerName": "Jane Smith",
+    "lawyerEmail": null,
+    "lawyerPhone": null,
+    "lawyerSpecialization": "Family Law, Property Law",
+    "consultationType": "VIDEO_CALL",
+    "amount": 200.0,
+    "serviceFee": 20.0,
+    "lawyerAmount": 180.0,
+    "status": "PENDING",
+    "scheduledDate": "2025-02-01T14:00:00",
+    "durationMinutes": 60,
+    "meetingLocation": null,
+    "meetingLink": null,
+    "clientNotes": "Need consultation about property dispute",
+    "lawyerNotes": null,
+    "clientContactReleased": false,
+    "lawyerContactReleased": false,
+    "createdAt": "2025-01-15T10:00:00",
+    "completedAt": null,
+    "paymentInfo": null
+  }
+}
+```
+
+#### Get Consultation by ID
+**GET** `/api/consultations/{consultationId}`
+
+#### Get Consultations by Client
+**GET** `/api/consultations/client/{clientId}`
+
+#### Get Consultations by Lawyer
+**GET** `/api/consultations/lawyer/{lawyerId}`
+
+#### Accept Consultation
+**PUT** `/api/consultations/{consultationId}/accept`
+
+Lawyer accepts the consultation request.
+
+#### Complete Consultation
+**PUT** `/api/consultations/{consultationId}/complete?lawyerNotes=...`
+
+Mark consultation as completed with optional lawyer notes.
+
+**Query Parameters:**
+- `lawyerNotes` (optional): Notes from lawyer about the consultation
+
+#### Cancel Consultation
+**PUT** `/api/consultations/{consultationId}/cancel`
+
+Cancel a consultation booking.
+
+#### Release Contacts
+**PUT** `/api/consultations/{consultationId}/release-contacts`
+
+Release contact information between client and lawyer.
+
+**Headers:**
+- `X-User-Role`: CLIENT or LAWYER
+
+#### Update Meeting Link
+**PUT** `/api/consultations/{consultationId}/meeting-link?meetingLink=...`
+
+Add or update video/phone meeting link for the consultation.
+
+**Query Parameters:**
+- `meetingLink`: The meeting URL (e.g., Zoom link, Google Meet link)
+
+---
+
+### 6. Payment Management
 
 #### Process Payment
 **POST** `/api/payments`
@@ -313,7 +498,9 @@ GET /api/cases?caseType=PROPERTY&city=New York
 
 ## Business Logic
 
-### Booking Flow
+### Two Ways to Hire a Lawyer
+
+#### Option 1: Case-Based Booking (Competitive Bidding)
 1. **Client posts a case** → Case is created and marked as open
 2. **Lawyers view cases** → Lawyers can see open cases matching their location/specialization
 3. **Lawyers submit bids** → Lawyers submit bids with amount and proposal
@@ -322,6 +509,16 @@ GET /api/cases?caseType=PROPERTY&city=New York
 6. **Payment processing** → Client makes payment through LawYou
 7. **Contact release** → After payment, contacts are released to both parties
 8. **Case completion** → Booking is marked as completed
+
+#### Option 2: Direct Consultation Booking (Immediate)
+1. **Client browses lawyers** → Client views available lawyers with filters (city, specialization, rating)
+2. **Client selects lawyer** → Client chooses a lawyer from the list
+3. **Client books consultation** → Client directly books a consultation with selected lawyer
+4. **Payment processing** → Client makes payment for the consultation
+5. **Lawyer accepts** → Lawyer accepts or rejects the consultation
+6. **Contact release** → After payment, contacts are released to both parties
+7. **Meeting setup** → Lawyer provides meeting link (for video/phone calls)
+8. **Consultation completion** → Consultation is marked as completed
 
 ### Commission Calculation
 - LawYou charges a **10% commission** on each booking
@@ -355,9 +552,9 @@ Common HTTP Status Codes:
 
 ---
 
-## Example Workflow
+## Example Workflows
 
-### Complete Booking Flow
+### Workflow 1: Case-Based Booking (Competitive Bidding)
 
 1. **Client creates a case:**
 ```bash
@@ -417,12 +614,59 @@ Headers: X-User-Role: CLIENT
 
 ---
 
+### Workflow 2: Direct Consultation Booking (Quick Hire)
+
+1. **Client searches for lawyers:**
+```bash
+GET /api/lawyers/search?city=New York&specialization=family&isVerified=true
+```
+
+2. **Client views lawyer details:**
+```bash
+GET /api/lawyers/2
+```
+
+3. **Client books consultation:**
+```bash
+POST /api/consultations
+Headers: X-User-Id: 1
+Body: {
+  "lawyerId": 2,
+  "consultationType": "VIDEO_CALL",
+  "amount": 200.0,
+  "scheduledDate": "2025-02-01T14:00:00",
+  "durationMinutes": 60,
+  "clientNotes": "Need urgent consultation about divorce"
+}
+```
+
+4. **Lawyer accepts consultation:**
+```bash
+PUT /api/consultations/1/accept
+```
+
+5. **Lawyer adds meeting link:**
+```bash
+PUT /api/consultations/1/meeting-link?meetingLink=https://zoom.us/j/123456789
+```
+
+6. **After consultation, lawyer marks complete:**
+```bash
+PUT /api/consultations/1/complete?lawyerNotes=Discussed divorce process and next steps
+```
+
+---
+
 ## Notes
 
 - All timestamps are in ISO 8601 format
 - The API uses MySQL database (configured in application.properties)
-- Commission percentage is set to 10% (configurable in BookingService)
+- Commission percentage is set to 10% (configurable in BookingService and ConsultationService)
 - Payment processing is currently simulated (integrate with actual payment gateway for production)
 - Location-based filtering is available for cases and lawyers
 - Anonymous case posting is supported for client privacy
+- Two booking methods available:
+  - **Case-based booking**: Post a case, receive competitive bids, choose best lawyer
+  - **Direct consultation**: Browse lawyers, book consultation immediately
+- Consultations support multiple formats: VIDEO_CALL, PHONE_CALL, IN_PERSON, CHAT
 

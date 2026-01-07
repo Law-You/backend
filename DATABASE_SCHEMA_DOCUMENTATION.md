@@ -10,9 +10,10 @@ This document provides a comprehensive description of all database tables, colum
 2. [legal_cases](#2-legal_cases)
 3. [bids](#3-bids)
 4. [bookings](#4-bookings)
-5. [payments](#5-payments)
-6. [Enums Reference](#enums-reference)
-7. [Table Relationships](#table-relationships)
+5. [consultations](#5-consultations)
+6. [payments](#6-payments)
+7. [Enums Reference](#enums-reference)
+8. [Table Relationships](#table-relationships)
 
 ---
 
@@ -180,7 +181,55 @@ Stores booking records when a client selects a lawyer's bid. This is the central
 
 ---
 
-## 5. payments
+## 5. consultations
+
+### Purpose
+Stores direct consultation bookings between clients and lawyers. This allows clients to book immediate consultations with lawyers without posting a case or going through the bidding process.
+
+### Use Cases
+- Client books a direct video/phone/in-person consultation with a lawyer
+- Lawyer accepts or rejects consultation requests
+- Schedule and manage consultation meetings
+- Track consultation completion and payment
+- Support multiple consultation types (video, phone, in-person, chat)
+- Facilitate quick legal advice or initial case assessment
+
+### Columns
+
+| Column Name | Data Type | Constraints | Description |
+|------------|-----------|-------------|-------------|
+| `id` | BIGINT | PRIMARY KEY, AUTO_INCREMENT | Unique identifier for each consultation |
+| `client_id` | BIGINT | NOT NULL, FOREIGN KEY → lawyou_users(id) | Reference to the client booking the consultation |
+| `lawyer_id` | BIGINT | NOT NULL, FOREIGN KEY → lawyou_users(id) | Reference to the lawyer providing consultation |
+| `consultation_type` | VARCHAR | NOT NULL | Type of consultation: VIDEO_CALL, PHONE_CALL, IN_PERSON, CHAT |
+| `amount` | DECIMAL(10,2) | NOT NULL | Total consultation fee |
+| `service_fee` | DECIMAL(10,2) | NULL | Platform commission (10% of amount) |
+| `lawyer_amount` | DECIMAL(10,2) | NULL | Amount lawyer receives (amount - service_fee) |
+| `status` | ENUM | NOT NULL, DEFAULT 'PENDING' | Consultation status: PENDING, ACCEPTED, REJECTED, COMPLETED, CANCELLED |
+| `scheduled_date` | TIMESTAMP | NULL | Scheduled date and time for consultation |
+| `duration_minutes` | INT | NULL | Duration of consultation in minutes |
+| `meeting_location` | VARCHAR | NULL | Physical location for in-person consultations |
+| `meeting_link` | VARCHAR | NULL | Video/phone meeting link (e.g., Zoom, Google Meet) |
+| `client_notes` | TEXT | NULL | Client's description of what they need help with |
+| `lawyer_notes` | TEXT | NULL | Lawyer's notes after completing consultation |
+| `client_contact_released` | BOOLEAN | DEFAULT FALSE | Whether client contact info is released to lawyer |
+| `lawyer_contact_released` | BOOLEAN | DEFAULT FALSE | Whether lawyer contact info is released to client |
+| `created_at` | TIMESTAMP | NOT NULL | Consultation booking creation timestamp |
+| `updated_at` | TIMESTAMP | NOT NULL | Last update timestamp |
+| `completed_at` | TIMESTAMP | NULL | When the consultation was marked as completed |
+
+### Notes
+- `consultation_type` determines the format of the meeting
+- `meeting_link` is used for VIDEO_CALL and PHONE_CALL types
+- `meeting_location` is used for IN_PERSON consultations
+- `service_fee` is calculated as 10% of the consultation amount
+- `duration_minutes` helps both parties plan their schedule
+- Contact release flags ensure privacy until payment is confirmed
+- No case or bid required - this is a direct booking system
+
+---
+
+## 6. payments
 
 ### Purpose
 Stores payment transaction records for bookings. Tracks payment processing, commission calculation, and payment gateway integration.
@@ -269,7 +318,9 @@ lawyou_users (User)
     ├── legal_cases (LegalCase) [One-to-Many via client_id]
     ├── bids (Bid) [One-to-Many via lawyer_id]
     ├── bookings (Booking) [One-to-Many via client_id]
-    └── bookings (Booking) [One-to-Many via lawyer_id]
+    ├── bookings (Booking) [One-to-Many via lawyer_id]
+    ├── consultations (Consultation) [One-to-Many via client_id]
+    └── consultations (Consultation) [One-to-Many via lawyer_id]
 
 legal_cases (LegalCase)
     ├── bids (Bid) [One-to-Many via case_id]
@@ -280,6 +331,9 @@ bids (Bid)
 
 bookings (Booking)
     └── payments (Payment) [One-to-One via booking_id]
+
+consultations (Consultation)
+    └── payments (Payment) [One-to-One via consultation_id] (optional)
 ```
 
 ### Foreign Key Relationships
@@ -314,6 +368,14 @@ bookings (Booking)
 
 8. **payments.booking_id** → **bookings.id**
    - One payment per booking (unique constraint)
+   - Cascade: DELETE RESTRICT
+
+9. **consultations.client_id** → **lawyou_users.id**
+   - Many consultations belong to one client
+   - Cascade: DELETE RESTRICT
+
+10. **consultations.lawyer_id** → **lawyou_users.id**
+   - Many consultations belong to one lawyer
    - Cascade: DELETE RESTRICT
 
 ---
