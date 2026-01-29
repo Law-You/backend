@@ -38,16 +38,10 @@ public class User {
     @Column(nullable = false)
     private UserRole role;
 
-    // Location fields
-    @Column(nullable = false)
+    // Location fields (nullable for flexibility)
     private String city;
-
-    @Column(nullable = false)
     private String state;
-
-    @Column(nullable = false)
     private String country;
-
     private String address;
     private String zipCode;
 
@@ -61,6 +55,14 @@ public class User {
     // Student specific fields
     private String university;
     private String course;
+
+    // Employee specific fields
+    private String employeeId;
+    private String department;
+    private String designation;
+    
+    // Sub-role for granular permissions (optional)
+    private String subRole;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;

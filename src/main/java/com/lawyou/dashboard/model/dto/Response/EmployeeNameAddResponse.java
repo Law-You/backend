@@ -1,6 +1,5 @@
 package com.lawyou.dashboard.model.dto.Response;
 
-import com.lawyou.dashboard.model.dao.EmployeeMasterDao;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -10,5 +9,5 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class EmployeeNameAddResponse {
     private String response;
-    private EmployeeMasterDao addedDetails;
+    private Object addedDetails; // Changed to Object for flexibility
 } 

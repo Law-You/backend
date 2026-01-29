@@ -4,7 +4,6 @@ import com.lawyou.dashboard.config.context.RequestContext;
 import com.lawyou.dashboard.config.securityConfig.util.JwtUtil;
 import com.lawyou.dashboard.constants.SecurityConstants;
 import com.lawyou.dashboard.exception.ResponseException;
-import com.lawyou.dashboard.repository.UserRepository;
 import io.jsonwebtoken.MalformedJwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -31,7 +30,6 @@ import static com.lawyou.dashboard.constants.SecurityConstants.EXCLUDED_URLS;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtUtil jwtUtil;
-    private final UserRepository userRepository;
 
     @Value("${app.security.client.id}")
     private String consumerClientId;

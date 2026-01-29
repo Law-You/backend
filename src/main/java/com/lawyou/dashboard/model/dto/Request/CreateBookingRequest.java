@@ -6,9 +6,10 @@ import java.time.LocalDateTime;
 
 @Data
 public class CreateBookingRequest {
-    private Long caseId;
-    private Long bidId;
+    private Long lawyerId;
+    private Double amount;
     private LocalDateTime scheduledDate;
     private String meetingLocation;
+    private String notes;
 }
 

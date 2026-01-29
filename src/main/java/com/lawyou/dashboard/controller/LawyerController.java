@@ -1,5 +1,6 @@
 package com.lawyou.dashboard.controller;
 
+import com.lawyou.dashboard.model.dto.Request.CreateLawyerRequest;
 import com.lawyou.dashboard.model.dto.Response.BaseResponse;
 import com.lawyou.dashboard.model.dto.Response.LawyerProfileResponse;
 import com.lawyou.dashboard.service.LawyerService;
@@ -116,6 +117,39 @@ public class LawyerController {
             List<LawyerProfileResponse> lawyers = lawyerService.getLawyersBySpecialization(specialization);
             return ResponseEntity.ok(new BaseResponse<>(
                     "SUCCESS", 200, "Lawyers retrieved successfully for specialization: " + specialization, lawyers));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new BaseResponse<>("ERROR", 400, e.getMessage(), null));
+        }
+    }
+
+    /**
+     * Create a new lawyer
+     * POST /api/lawyers
+     */
+    @PostMapping
+    public ResponseEntity<BaseResponse<LawyerProfileResponse>> createLawyer(
+            @RequestBody CreateLawyerRequest request) {
+        try {
+            LawyerProfileResponse lawyer = lawyerService.createLawyer(request);
+            return ResponseEntity.status(HttpStatus.CREATED).body(new BaseResponse<>(
+                    "SUCCESS", 201, "Lawyer created successfully", lawyer));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new BaseResponse<>("ERROR", 400, e.getMessage(), null));
+        }
+    }
+
+    /**
+     * Add dummy lawyers for testing
+     * POST /api/lawyers/dummy-data
+     */
+    @PostMapping("/dummy-data")
+    public ResponseEntity<BaseResponse<List<LawyerProfileResponse>>> addDummyLawyers() {
+        try {
+            List<LawyerProfileResponse> lawyers = lawyerService.addDummyLawyers();
+            return ResponseEntity.ok(new BaseResponse<>(
+                    "SUCCESS", 200, "Dummy lawyers added successfully. Total added: " + lawyers.size(), lawyers));
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(new BaseResponse<>("ERROR", 400, e.getMessage(), null));

@@ -1,8 +1,8 @@
 package com.lawyou.dashboard.config.securityConfig;
 
-import com.lawyou.dashboard.model.dao.Users;
-import com.lawyou.dashboard.repository.UserRepository;
+import com.lawyou.dashboard.repository.LawyouUserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -15,17 +15,17 @@ import java.util.Collections;
 @RequiredArgsConstructor
 public class CustomUserDetailsService implements UserDetailsService {
 
-    private final UserRepository userRepository;
+    private final LawyouUserRepository lawyouUserRepository;
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        Users user = userRepository.findByEmail(email)
+        com.lawyou.dashboard.model.entity.User user = lawyouUserRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
 
         return new User(
                 user.getEmail(),
                 user.getPassword(),
-                Collections.emptyList() // You can add user roles/authorities here if needed
+                Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
         );
     }
 }

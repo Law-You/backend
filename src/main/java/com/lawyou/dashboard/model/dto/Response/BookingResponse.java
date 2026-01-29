@@ -15,12 +15,13 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class BookingResponse {
     private Long id;
-    private Long caseId;
-    private String caseTitle;
     private Long clientId;
     private String clientName;
     private Long lawyerId;
     private String lawyerName;
+    private String lawyerEmail;
+    private String lawyerPhone;
+    private String lawyerSpecialization;
     private Double amount;
     private Double serviceFee;
     private Double lawyerAmount;

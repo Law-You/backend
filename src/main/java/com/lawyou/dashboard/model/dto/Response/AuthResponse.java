@@ -15,4 +15,11 @@ public class AuthResponse {
     private List<String> rolesList;
     private List<String> permissionList;
     private String userName;
+    
+    // Enhanced user details
+    private Long userId;
+    private String email;
+    private String phoneNumber;
+    private String city;
+    private Boolean isProfileComplete;
 }

@@ -3,12 +3,9 @@ package com.lawyou.dashboard.service;
 import com.lawyou.dashboard.model.dto.Request.CreateBookingRequest;
 import com.lawyou.dashboard.model.dto.Response.BookingResponse;
 import com.lawyou.dashboard.model.entity.*;
-import com.lawyou.dashboard.model.enums.BidStatus;
 import com.lawyou.dashboard.model.enums.BookingStatus;
-import com.lawyou.dashboard.model.enums.PaymentStatus;
+import com.lawyou.dashboard.model.enums.UserRole;
 import com.lawyou.dashboard.repository.BookingRepository;
-import com.lawyou.dashboard.repository.LegalCaseRepository;
-import com.lawyou.dashboard.repository.BidRepository;
 import com.lawyou.dashboard.repository.LawyouUserRepository;
 import com.lawyou.dashboard.repository.PaymentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,12 +24,6 @@ public class BookingService {
     private BookingRepository bookingRepository;
 
     @Autowired
-    private LegalCaseRepository legalCaseRepository;
-
-    @Autowired
-    private BidRepository bidRepository;
-
-    @Autowired
     private LawyouUserRepository userRepository;
 
     @Autowired
@@ -42,51 +33,40 @@ public class BookingService {
 
     @Transactional
     public BookingResponse createBooking(Long clientId, CreateBookingRequest request) {
-        // Validate case exists and belongs to client
-        LegalCase legalCase = legalCaseRepository.findById(request.getCaseId())
-                .orElseThrow(() -> new RuntimeException("Case not found"));
+        // Validate client exists
+        User client = userRepository.findById(clientId)
+                .orElseThrow(() -> new RuntimeException("Client not found"));
 
-        if (!legalCase.getClient().getId().equals(clientId)) {
-            throw new RuntimeException("Case does not belong to this client");
+        if (client.getRole() != UserRole.CLIENT) {
+            throw new RuntimeException("User must be a client to create bookings");
         }
 
-        if (!legalCase.getIsOpen()) {
-            throw new RuntimeException("Case is already closed");
+        // Validate lawyer exists and is a lawyer
+        User lawyer = userRepository.findById(request.getLawyerId())
+                .orElseThrow(() -> new RuntimeException("Lawyer not found"));
+
+        if (lawyer.getRole() != UserRole.LAWYER) {
+            throw new RuntimeException("Selected user is not a lawyer");
         }
 
-        // Validate bid exists and belongs to the case
-        Bid bid = bidRepository.findById(request.getBidId())
-                .orElseThrow(() -> new RuntimeException("Bid not found"));
-
-        if (!bid.getLegalCase().getId().equals(legalCase.getId())) {
-            throw new RuntimeException("Bid does not belong to this case");
+        if (!lawyer.getIsActive()) {
+            throw new RuntimeException("Lawyer is not active");
         }
 
-        if (bid.getStatus() != BidStatus.PENDING) {
-            throw new RuntimeException("Bid is not available for booking");
+        // Validate amount
+        if (request.getAmount() == null || request.getAmount() <= 0) {
+            throw new RuntimeException("Invalid booking amount");
         }
-
-        // Check if case already has an accepted booking
-        Optional<Booking> existingBooking = bookingRepository.findByLegalCaseAndStatus(
-                legalCase, BookingStatus.ACCEPTED);
-        if (existingBooking.isPresent()) {
-            throw new RuntimeException("Case already has an accepted booking");
-        }
-
-        // Get lawyer from bid
-        User lawyer = bid.getLawyer();
 
         // Calculate amounts
-        Double amount = bid.getAmount();
+        Double amount = request.getAmount();
         Double serviceFee = (amount * COMMISSION_PERCENTAGE) / 100;
         Double lawyerAmount = amount - serviceFee;
 
         // Create booking
         Booking booking = new Booking();
-        booking.setLegalCase(legalCase);
-        booking.setClient(legalCase.getClient());
+        booking.setClient(client);
         booking.setLawyer(lawyer);
-        booking.setBid(bid);
         booking.setAmount(amount);
         booking.setServiceFee(serviceFee);
         booking.setLawyerAmount(lawyerAmount);
@@ -95,15 +75,6 @@ public class BookingService {
         booking.setMeetingLocation(request.getMeetingLocation());
 
         booking = bookingRepository.save(booking);
-
-        // Update bid status
-        bid.setStatus(BidStatus.ACCEPTED);
-        bidRepository.save(bid);
-
-        // Close the case
-        legalCase.setIsOpen(false);
-        legalCase.setClosedAt(LocalDateTime.now());
-        legalCaseRepository.save(legalCase);
 
         return convertToResponse(booking);
     }
@@ -138,12 +109,6 @@ public class BookingService {
 
         booking.setStatus(BookingStatus.CANCELLED);
         booking = bookingRepository.save(booking);
-
-        // Reopen the case
-        LegalCase legalCase = booking.getLegalCase();
-        legalCase.setIsOpen(true);
-        legalCase.setClosedAt(null);
-        legalCaseRepository.save(legalCase);
 
         return convertToResponse(booking);
     }
@@ -193,12 +158,13 @@ public class BookingService {
     private BookingResponse convertToResponse(Booking booking) {
         BookingResponse.BookingResponseBuilder builder = BookingResponse.builder()
                 .id(booking.getId())
-                .caseId(booking.getLegalCase().getId())
-                .caseTitle(booking.getLegalCase().getTitle())
                 .clientId(booking.getClient().getId())
                 .clientName(booking.getClient().getFirstName() + " " + booking.getClient().getLastName())
                 .lawyerId(booking.getLawyer().getId())
                 .lawyerName(booking.getLawyer().getFirstName() + " " + booking.getLawyer().getLastName())
+                .lawyerEmail(booking.getLawyer().getEmail())
+                .lawyerPhone(booking.getLawyer().getPhoneNumber())
+                .lawyerSpecialization(booking.getLawyer().getSpecialization())
                 .amount(booking.getAmount())
                 .serviceFee(booking.getServiceFee())
                 .lawyerAmount(booking.getLawyerAmount())

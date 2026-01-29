@@ -1,7 +1,7 @@
-# LawYou Booking API Documentation
+# LawYou Lawyer Booking API Documentation
 
 ## Overview
-This API provides endpoints for the LawYou platform, allowing clients to post legal cases, lawyers to submit bids, and clients to book lawyers with secure payment processing.
+LawYou is a lawyer visibility and booking platform - similar to a food ordering service, but for legal services. Users can browse available lawyers, view their profiles, and book them directly to purchase their contact information. The platform facilitates secure payments and contact release between clients and lawyers.
 
 ## Base URL
 ```
@@ -17,218 +17,18 @@ Currently, the API uses header-based authentication:
 
 ### Tables Created
 1. **lawyou_users** - Stores user information (clients, lawyers, students)
-2. **legal_cases** - Stores case postings by clients
-3. **bids** - Stores bids submitted by lawyers on cases
-4. **bookings** - Stores booking information when client selects a lawyer (bid-based)
-5. **consultations** - Stores direct consultation bookings with lawyers
-6. **payments** - Stores payment transactions
+2. **bookings** - Stores booking information when client books a lawyer (purchases contact)
+3. **consultations** - Stores direct consultation bookings with lawyers
+4. **payments** - Stores payment transactions
 
 ## API Endpoints
 
-### 1. Case Management
-
-#### Create a Case
-**POST** `/api/cases`
-
-**Headers:**
-- `X-User-Id`: Client ID
-
-**Request Body:**
-```json
-{
-  "title": "Property Dispute Case",
-  "description": "Need help with property boundary dispute",
-  "caseType": "PROPERTY",
-  "city": "New York",
-  "state": "NY",
-  "country": "USA",
-  "minBudget": 1000.0,
-  "maxBudget": 5000.0,
-  "isAnonymous": false
-}
-```
-
-**Response:**
-```json
-{
-  "status": "SUCCESS",
-  "statusCode": 200,
-  "message": "Case created successfully",
-  "response": {
-    "id": 1,
-    "clientId": 1,
-    "clientName": "John Doe",
-    "title": "Property Dispute Case",
-    "description": "Need help with property boundary dispute",
-    "caseType": "PROPERTY",
-    "city": "New York",
-    "state": "NY",
-    "country": "USA",
-    "minBudget": 1000.0,
-    "maxBudget": 5000.0,
-    "isOpen": true,
-    "isAnonymous": false,
-    "bidCount": 0,
-    "createdAt": "2025-01-15T10:30:00"
-  }
-}
-```
-
-#### Get All Open Cases
-**GET** `/api/cases`
-
-**Query Parameters:**
-- `caseType` (optional): Filter by case type (CIVIL, CRIMINAL, FAMILY, CORPORATE, etc.)
-- `city` (optional): Filter by city
-
-**Example:**
-```
-GET /api/cases?caseType=PROPERTY&city=New York
-```
-
-#### Get Case by ID
-**GET** `/api/cases/{caseId}`
-
-#### Get Cases by Client
-**GET** `/api/cases/client/{clientId}`
-
----
-
-### 2. Bid Management
-
-#### Create a Bid
-**POST** `/api/bids`
-
-**Headers:**
-- `X-User-Id`: Lawyer ID
-
-**Request Body:**
-```json
-{
-  "caseId": 1,
-  "amount": 3000.0,
-  "proposal": "I have 10 years of experience in property law...",
-  "estimatedDuration": "2-3 months"
-}
-```
-
-**Response:**
-```json
-{
-  "status": "SUCCESS",
-  "statusCode": 200,
-  "message": "Bid created successfully",
-  "response": {
-    "id": 1,
-    "caseId": 1,
-    "caseTitle": "Property Dispute Case",
-    "lawyerId": 2,
-    "lawyerName": "Jane Smith",
-    "lawyerEmail": "jane@lawyer.com",
-    "amount": 3000.0,
-    "proposal": "I have 10 years of experience...",
-    "estimatedDuration": "2-3 months",
-    "status": "PENDING",
-    "createdAt": "2025-01-15T11:00:00"
-  }
-}
-```
-
-#### Get Bids by Case
-**GET** `/api/bids/case/{caseId}`
-
-#### Get Bids by Lawyer
-**GET** `/api/bids/lawyer/{lawyerId}`
-
-#### Get Bid by ID
-**GET** `/api/bids/{bidId}`
-
-#### Withdraw Bid
-**PUT** `/api/bids/{bidId}/withdraw`
-
-**Headers:**
-- `X-User-Id`: Lawyer ID
-
----
-
-### 3. Booking Management
-
-#### Create a Booking
-**POST** `/api/bookings`
-
-**Headers:**
-- `X-User-Id`: Client ID
-
-**Request Body:**
-```json
-{
-  "caseId": 1,
-  "bidId": 1,
-  "scheduledDate": "2025-02-01T14:00:00",
-  "meetingLocation": "123 Main St, New York, NY"
-}
-```
-
-**Response:**
-```json
-{
-  "status": "SUCCESS",
-  "statusCode": 200,
-  "message": "Booking created successfully",
-  "response": {
-    "id": 1,
-    "caseId": 1,
-    "caseTitle": "Property Dispute Case",
-    "clientId": 1,
-    "clientName": "John Doe",
-    "lawyerId": 2,
-    "lawyerName": "Jane Smith",
-    "amount": 3000.0,
-    "serviceFee": 300.0,
-    "lawyerAmount": 2700.0,
-    "status": "PENDING",
-    "scheduledDate": "2025-02-01T14:00:00",
-    "meetingLocation": "123 Main St, New York, NY",
-    "clientContactReleased": false,
-    "lawyerContactReleased": false,
-    "createdAt": "2025-01-15T12:00:00",
-    "paymentInfo": null
-  }
-}
-```
-
-#### Get Booking by ID
-**GET** `/api/bookings/{bookingId}`
-
-#### Get Bookings by Client
-**GET** `/api/bookings/client/{clientId}`
-
-#### Get Bookings by Lawyer
-**GET** `/api/bookings/lawyer/{lawyerId}`
-
-#### Accept Booking
-**PUT** `/api/bookings/{bookingId}/accept`
-
-#### Complete Booking
-**PUT** `/api/bookings/{bookingId}/complete`
-
-#### Cancel Booking
-**PUT** `/api/bookings/{bookingId}/cancel`
-
-#### Release Contacts
-**PUT** `/api/bookings/{bookingId}/release-contacts`
-
-**Headers:**
-- `X-User-Role`: CLIENT or LAWYER
-
----
-
-### 4. Lawyer Discovery
+### 1. Lawyer Discovery & Search
 
 #### Get All Available Lawyers
 **GET** `/api/lawyers`
 
-Returns all active lawyers in the market.
+Returns all active lawyers in the platform.
 
 **Response:**
 ```json
@@ -252,9 +52,7 @@ Returns all active lawyers in the market.
       "isVerified": true,
       "rating": 4.5,
       "totalCases": 25,
-      "isActive": true,
-      "fullName": "Jane Smith",
-      "location": "New York, NY, USA"
+      "isActive": true
     }
   ]
 }
@@ -296,12 +94,102 @@ Returns all lawyers with a specific specialization.
 
 ---
 
-### 5. Direct Consultation Booking
+### 2. Booking Management (Purchase Lawyer Contact)
+
+#### Create a Booking
+**POST** `/api/bookings`
+
+Book a lawyer to purchase their contact information. This is the primary way clients connect with lawyers.
+
+**Headers:**
+- `X-User-Id`: Client ID
+
+**Request Body:**
+```json
+{
+  "lawyerId": 2,
+  "amount": 50.0,
+  "scheduledDate": "2025-02-01T14:00:00",
+  "meetingLocation": "123 Main St, New York, NY",
+  "notes": "Interested in family law consultation"
+}
+```
+
+**Response:**
+```json
+{
+  "status": "SUCCESS",
+  "statusCode": 200,
+  "message": "Booking created successfully",
+  "response": {
+    "id": 1,
+    "clientId": 1,
+    "clientName": "John Doe",
+    "lawyerId": 2,
+    "lawyerName": "Jane Smith",
+    "lawyerEmail": null,
+    "lawyerPhone": null,
+    "lawyerSpecialization": "Family Law, Property Law",
+    "amount": 50.0,
+    "serviceFee": 5.0,
+    "lawyerAmount": 45.0,
+    "status": "PENDING",
+    "scheduledDate": "2025-02-01T14:00:00",
+    "meetingLocation": "123 Main St, New York, NY",
+    "clientContactReleased": false,
+    "lawyerContactReleased": false,
+    "createdAt": "2025-01-15T12:00:00",
+    "paymentInfo": null
+  }
+}
+```
+
+#### Get Booking by ID
+**GET** `/api/bookings/{bookingId}`
+
+#### Get Bookings by Client
+**GET** `/api/bookings/client/{clientId}`
+
+Returns all bookings made by a specific client.
+
+#### Get Bookings by Lawyer
+**GET** `/api/bookings/lawyer/{lawyerId}`
+
+Returns all bookings received by a specific lawyer.
+
+#### Accept Booking
+**PUT** `/api/bookings/{bookingId}/accept`
+
+Lawyer accepts the booking request.
+
+#### Complete Booking
+**PUT** `/api/bookings/{bookingId}/complete`
+
+Mark booking as completed.
+
+#### Cancel Booking
+**PUT** `/api/bookings/{bookingId}/cancel`
+
+Cancel a booking.
+
+#### Release Contacts
+**PUT** `/api/bookings/{bookingId}/release-contacts`
+
+Release contact information between client and lawyer. This happens after payment is completed.
+
+**Headers:**
+- `X-User-Role`: CLIENT or LAWYER
+
+**Note:** After payment is completed, contact information (email, phone) becomes available in the booking response.
+
+---
+
+### 3. Direct Consultation Booking
 
 #### Book a Consultation
 **POST** `/api/consultations`
 
-Book a direct consultation with a lawyer without posting a case or waiting for bids.
+Book a direct consultation with a lawyer (video call, phone call, in-person, or chat).
 
 **Headers:**
 - `X-User-Id`: Client ID
@@ -335,13 +223,8 @@ Book a direct consultation with a lawyer without posting a case or waiting for b
     "id": 1,
     "clientId": 1,
     "clientName": "John Doe",
-    "clientEmail": null,
-    "clientPhone": null,
     "lawyerId": 2,
     "lawyerName": "Jane Smith",
-    "lawyerEmail": null,
-    "lawyerPhone": null,
-    "lawyerSpecialization": "Family Law, Property Law",
     "consultationType": "VIDEO_CALL",
     "amount": 200.0,
     "serviceFee": 20.0,
@@ -407,10 +290,12 @@ Add or update video/phone meeting link for the consultation.
 
 ---
 
-### 6. Payment Management
+### 4. Payment Management
 
 #### Process Payment
 **POST** `/api/payments`
+
+Process payment for a booking or consultation.
 
 **Request Body:**
 ```json
@@ -430,9 +315,9 @@ Add or update video/phone meeting link for the consultation.
   "response": {
     "id": 1,
     "booking": {...},
-    "amount": 3000.0,
-    "serviceFee": 300.0,
-    "lawyerAmount": 2700.0,
+    "amount": 50.0,
+    "serviceFee": 5.0,
+    "lawyerAmount": 45.0,
     "commissionPercentage": 10.0,
     "status": "COMPLETED",
     "paymentMethod": "CREDIT_CARD",
@@ -457,78 +342,49 @@ Add or update video/phone meeting link for the consultation.
 
 ## Enums
 
-### CaseType
-- `CIVIL`
-- `CRIMINAL`
-- `FAMILY`
-- `CORPORATE`
-- `PROPERTY`
-- `LABOR`
-- `TAX`
-- `INTELLECTUAL_PROPERTY`
-- `OTHER`
-
 ### BookingStatus
-- `PENDING`
-- `ACCEPTED`
-- `REJECTED`
-- `COMPLETED`
-- `CANCELLED`
+- `PENDING` - Booking created, awaiting payment
+- `ACCEPTED` - Payment completed, booking accepted
+- `REJECTED` - Booking rejected
+- `COMPLETED` - Service completed
+- `CANCELLED` - Booking cancelled
 
 ### PaymentStatus
-- `PENDING`
-- `PROCESSING`
-- `COMPLETED`
-- `FAILED`
-- `REFUNDED`
-
-### BidStatus
-- `PENDING`
-- `ACCEPTED`
-- `REJECTED`
-- `WITHDRAWN`
+- `PENDING` - Payment initiated, awaiting processing
+- `PROCESSING` - Payment being processed by gateway
+- `COMPLETED` - Payment successfully completed
+- `FAILED` - Payment failed
+- `REFUNDED` - Payment refunded
 
 ### UserRole
-- `CLIENT`
-- `LAWYER`
-- `STUDENT`
-- `ADMIN`
+- `CLIENT` - Users who need legal services
+- `LAWYER` - Users who provide legal services
+- `STUDENT` - Users learning from the platform
+- `ADMIN` - Platform administrators
 
 ---
 
 ## Business Logic
 
-### Two Ways to Hire a Lawyer
+### How It Works (Like Food Ordering Service)
 
-#### Option 1: Case-Based Booking (Competitive Bidding)
-1. **Client posts a case** → Case is created and marked as open
-2. **Lawyers view cases** → Lawyers can see open cases matching their location/specialization
-3. **Lawyers submit bids** → Lawyers submit bids with amount and proposal
-4. **Client compares bids** → Client views all bids for their case
-5. **Client creates booking** → Client selects a bid and creates a booking
-6. **Payment processing** → Client makes payment through LawYou
-7. **Contact release** → After payment, contacts are released to both parties
-8. **Case completion** → Booking is marked as completed
-
-#### Option 2: Direct Consultation Booking (Immediate)
-1. **Client browses lawyers** → Client views available lawyers with filters (city, specialization, rating)
-2. **Client selects lawyer** → Client chooses a lawyer from the list
-3. **Client books consultation** → Client directly books a consultation with selected lawyer
-4. **Payment processing** → Client makes payment for the consultation
-5. **Lawyer accepts** → Lawyer accepts or rejects the consultation
-6. **Contact release** → After payment, contacts are released to both parties
-7. **Meeting setup** → Lawyer provides meeting link (for video/phone calls)
-8. **Consultation completion** → Consultation is marked as completed
+1. **Browse Lawyers** → Clients browse available lawyers (like browsing restaurants)
+2. **View Lawyer Profile** → Client views lawyer details, specialization, ratings (like viewing restaurant menu)
+3. **Book Lawyer** → Client books lawyer and pays fee (like placing an order)
+4. **Payment Processing** → Client makes payment through LawYou
+5. **Contact Release** → After payment, lawyer contact information is released to client (like getting delivery address)
+6. **Service Completion** → Booking is marked as completed
 
 ### Commission Calculation
 - LawYou charges a **10% commission** on each booking
-- Example: If bid amount is $3000:
-  - Service Fee (10%): $300
-  - Lawyer Amount: $2700
+- Example: If booking amount is $50:
+  - Service Fee (10%): $5
+  - Lawyer Amount: $45
 
-### Case Closure
-- When a booking is created, the case is automatically closed
-- If booking is cancelled, the case is reopened
+### Contact Release
+- Contact information (email, phone) is only released after payment is completed
+- This ensures secure transactions and prevents abuse
+- Both client and lawyer contact info can be released based on payment status
 
 ---
 
@@ -554,45 +410,28 @@ Common HTTP Status Codes:
 
 ## Example Workflows
 
-### Workflow 1: Case-Based Booking (Competitive Bidding)
+### Workflow 1: Book a Lawyer (Purchase Contact)
 
-1. **Client creates a case:**
+1. **Client searches for lawyers:**
 ```bash
-POST /api/cases
-Headers: X-User-Id: 1
-Body: {
-  "title": "Divorce Case",
-  "description": "Need divorce lawyer",
-  "caseType": "FAMILY",
-  "city": "Los Angeles",
-  "state": "CA",
-  "country": "USA",
-  "minBudget": 2000.0,
-  "maxBudget": 8000.0
-}
+GET /api/lawyers/search?city=New York&specialization=family&isVerified=true
 ```
 
-2. **Lawyer submits a bid:**
+2. **Client views lawyer details:**
 ```bash
-POST /api/bids
-Headers: X-User-Id: 2
-Body: {
-  "caseId": 1,
-  "amount": 5000.0,
-  "proposal": "I specialize in family law...",
-  "estimatedDuration": "3-4 months"
-}
+GET /api/lawyers/2
 ```
 
-3. **Client creates booking:**
+3. **Client books lawyer:**
 ```bash
 POST /api/bookings
 Headers: X-User-Id: 1
 Body: {
-  "caseId": 1,
-  "bidId": 1,
-  "scheduledDate": "2025-02-15T10:00:00",
-  "meetingLocation": "Law Office, LA"
+  "lawyerId": 2,
+  "amount": 50.0,
+  "scheduledDate": "2025-02-01T14:00:00",
+  "meetingLocation": "123 Main St, New York, NY",
+  "notes": "Need family law consultation"
 }
 ```
 
@@ -612,21 +451,22 @@ PUT /api/bookings/1/release-contacts
 Headers: X-User-Role: CLIENT
 ```
 
+6. **Client now has lawyer contact info:**
+```bash
+GET /api/bookings/1
+# Response now includes lawyerEmail and lawyerPhone
+```
+
 ---
 
-### Workflow 2: Direct Consultation Booking (Quick Hire)
+### Workflow 2: Direct Consultation Booking
 
 1. **Client searches for lawyers:**
 ```bash
-GET /api/lawyers/search?city=New York&specialization=family&isVerified=true
+GET /api/lawyers/search?city=New York&specialization=property&isVerified=true
 ```
 
-2. **Client views lawyer details:**
-```bash
-GET /api/lawyers/2
-```
-
-3. **Client books consultation:**
+2. **Client books consultation:**
 ```bash
 POST /api/consultations
 Headers: X-User-Id: 1
@@ -636,23 +476,23 @@ Body: {
   "amount": 200.0,
   "scheduledDate": "2025-02-01T14:00:00",
   "durationMinutes": 60,
-  "clientNotes": "Need urgent consultation about divorce"
+  "clientNotes": "Need urgent consultation about property dispute"
 }
 ```
 
-4. **Lawyer accepts consultation:**
+3. **Lawyer accepts consultation:**
 ```bash
 PUT /api/consultations/1/accept
 ```
 
-5. **Lawyer adds meeting link:**
+4. **Lawyer adds meeting link:**
 ```bash
 PUT /api/consultations/1/meeting-link?meetingLink=https://zoom.us/j/123456789
 ```
 
-6. **After consultation, lawyer marks complete:**
+5. **After consultation, lawyer marks complete:**
 ```bash
-PUT /api/consultations/1/complete?lawyerNotes=Discussed divorce process and next steps
+PUT /api/consultations/1/complete?lawyerNotes=Discussed property dispute and next steps
 ```
 
 ---
@@ -663,10 +503,9 @@ PUT /api/consultations/1/complete?lawyerNotes=Discussed divorce process and next
 - The API uses MySQL database (configured in application.properties)
 - Commission percentage is set to 10% (configurable in BookingService and ConsultationService)
 - Payment processing is currently simulated (integrate with actual payment gateway for production)
-- Location-based filtering is available for cases and lawyers
-- Anonymous case posting is supported for client privacy
+- Location-based filtering is available for lawyers
 - Two booking methods available:
-  - **Case-based booking**: Post a case, receive competitive bids, choose best lawyer
-  - **Direct consultation**: Browse lawyers, book consultation immediately
-- Consultations support multiple formats: VIDEO_CALL, PHONE_CALL, IN_PERSON, CHAT
-
+  - **Direct Booking**: Browse lawyers, book directly, purchase contact information
+  - **Consultation Booking**: Book a consultation (video/phone/in-person/chat) with a lawyer
+- Contact information is only released after successful payment
+- This is a lawyer visibility service - similar to how food ordering apps show restaurants

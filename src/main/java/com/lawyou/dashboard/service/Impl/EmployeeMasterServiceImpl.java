@@ -1,20 +1,23 @@
 package com.lawyou.dashboard.service.Impl;
 
-import com.lawyou.dashboard.model.dao.EmployeeMasterDao;
+import com.lawyou.dashboard.model.entity.User;
+import com.lawyou.dashboard.model.enums.UserRole;
 import com.lawyou.dashboard.model.dto.Request.EmployeeAddRequest;
 import com.lawyou.dashboard.model.dto.Response.EmployeeNameAddResponse;
-import com.lawyou.dashboard.repository.EmployeeMasterRepository;
+import com.lawyou.dashboard.repository.LawyouUserRepository;
 import com.lawyou.dashboard.service.EmployeeMasterService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import java.time.LocalDateTime;
 
 @Service
 public class EmployeeMasterServiceImpl implements EmployeeMasterService {
 
     @Autowired
-    private EmployeeMasterRepository employeeMasterRepository;
+    private LawyouUserRepository userRepository;
+    
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @Override
     public EmployeeNameAddResponse addEmployee(EmployeeAddRequest request) {
@@ -40,36 +43,39 @@ public class EmployeeMasterServiceImpl implements EmployeeMasterService {
             return new EmployeeNameAddResponse("Role ID is required", null);
         }
 
-        // Check if employee with same email or mobile already exists
-        if (employeeMasterRepository.existsByEmail(request.getEmail())) {
+        // Check if employee with same email already exists
+        if (userRepository.existsByEmail(request.getEmail())) {
             return new EmployeeNameAddResponse("Employee with this email already exists", null);
         }
 
-        if (employeeMasterRepository.existsByMobileNumber(request.getMobileNumber())) {
-            return new EmployeeNameAddResponse("Employee with this mobile number already exists", null);
-        }
-
         try {
-            EmployeeMasterDao employee = new EmployeeMasterDao();
+            User employee = new User();
             
-            employee.setName(request.getName().trim());
-            employee.setMobileNumber(request.getMobileNumber().trim());
+            // Split name into first and last name
+            String[] nameParts = request.getName().trim().split(" ", 2);
+            employee.setFirstName(nameParts[0]);
+            employee.setLastName(nameParts.length > 1 ? nameParts[1] : "");
+            
+            employee.setPhoneNumber(request.getMobileNumber().trim());
             employee.setEmail(request.getEmail().trim().toLowerCase());
+            employee.setPassword(passwordEncoder.encode(request.getPassword()));
+            employee.setRole(UserRole.EMPLOYEE);
             
-            if (request.getMobileCountryCode() != null) {
-                employee.setMobileCountryCode("+" + request.getMobileCountryCode());
-            }
-
-            employee.setStatus(request.getStatus() != null ? (byte) request.getStatus().intValue() : (byte) 1);
-
-            employee.setCreatedDatetime(LocalDateTime.now());
-            employee.setUpdatedDatetime(LocalDateTime.now());
-
-            employee.setRoleMasterId(request.getRoleMasterId());
-            employee.setPassword(request.getPassword());
-            EmployeeMasterDao savedEmployee = employeeMasterRepository.save(employee);
+            // Employee specific
+            employee.setEmployeeId("EMP" + System.currentTimeMillis());
             
-            return new EmployeeNameAddResponse("Employee added successfully", savedEmployee);
+            // Set status
+            employee.setIsActive(request.getStatus() != null && request.getStatus() == 1);
+            
+            User savedEmployee = userRepository.save(employee);
+            
+            // Return simple response (no longer using EmployeeMasterDao)
+            return new EmployeeNameAddResponse(
+                "Employee added successfully. ID: " + savedEmployee.getId() + 
+                ", Email: " + savedEmployee.getEmail() + 
+                ", Role: " + savedEmployee.getRole(),
+                null
+            );
             
         } catch (Exception e) {
             return new EmployeeNameAddResponse("Error adding employee: " + e.getMessage(), null);
