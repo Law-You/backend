@@ -92,8 +92,6 @@ public class AuthServiceImpl implements AuthService {
                 return user.getBarNumber() != null && user.getSpecialization() != null;
             case STUDENT:
                 return user.getUniversity() != null && user.getCourse() != null;
-            case EMPLOYEE:
-                return user.getDepartment() != null && user.getDesignation() != null;
             case CLIENT:
                 return true; // Clients only need location
             default:
@@ -118,8 +116,21 @@ public class AuthServiceImpl implements AuthService {
 
         // Create user
         User user = new User();
-        user.setFirstName(signupRequest.getFirstName());
-        user.setLastName(signupRequest.getLastName());
+        
+        // Handle name fields (flexible - accept either name OR firstName+lastName)
+        if (signupRequest.getName() != null && !signupRequest.getName().trim().isEmpty()) {
+            // If single name field is provided, split it
+            String[] nameParts = signupRequest.getName().trim().split("\\s+", 2);
+            user.setFirstName(nameParts[0]);
+            user.setLastName(nameParts.length > 1 ? nameParts[1] : nameParts[0]);
+        } else if (signupRequest.getFirstName() != null && signupRequest.getLastName() != null) {
+            // Use separate firstName and lastName if provided
+            user.setFirstName(signupRequest.getFirstName());
+            user.setLastName(signupRequest.getLastName());
+        } else {
+            throw new ResponseException("Either 'name' or 'firstName' and 'lastName' must be provided");
+        }
+        
         user.setEmail(signupRequest.getEmail().toLowerCase());
         user.setPassword(passwordEncoder.encode(signupRequest.getPassword()));
         user.setPhoneNumber(signupRequest.getPhoneNumber());
@@ -131,26 +142,17 @@ public class AuthServiceImpl implements AuthService {
         user.setZipCode(signupRequest.getZipCode());
         user.setIsActive(true);
 
-        // Role-specific fields
+        // Role-specific fields (optional now - not required at signup)
         if (userRole == UserRole.LAWYER) {
-            if (signupRequest.getBarNumber() == null || signupRequest.getSpecialization() == null) {
-                throw new ResponseException("Bar number and specialization are required for lawyers");
-            }
             user.setBarNumber(signupRequest.getBarNumber());
             user.setSpecialization(signupRequest.getSpecialization());
+            user.setYearsOfExperience(signupRequest.getYearsOfExperience());
             user.setIsVerified(false); // Lawyers need verification
             user.setRating(0.0);
             user.setTotalCases(0);
         } else if (userRole == UserRole.STUDENT) {
-            if (signupRequest.getUniversity() == null || signupRequest.getCourse() == null) {
-                throw new ResponseException("University and course are required for students");
-            }
             user.setUniversity(signupRequest.getUniversity());
             user.setCourse(signupRequest.getCourse());
-        } else if (userRole == UserRole.EMPLOYEE) {
-            user.setEmployeeId("EMP" + System.currentTimeMillis());
-            user.setDepartment(signupRequest.getDepartment());
-            user.setDesignation(signupRequest.getDesignation());
         }
 
         User savedUser = lawyouUserRepository.save(user);
@@ -166,99 +168,4 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
 
-    @Override
-    public SignupResponse signupClient(ClientSignupRequest request) {
-        // Validate email doesn't exist
-        if (lawyouUserRepository.existsByEmail(request.getEmail())) {
-            throw new ResponseException("Email already registered");
-        }
-
-        User user = new User();
-        user.setFirstName(request.getFirstName());
-        user.setLastName(request.getLastName());
-        user.setEmail(request.getEmail().toLowerCase());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setPhoneNumber(request.getPhoneNumber());
-        user.setRole(UserRole.CLIENT);
-        user.setIsActive(true);
-
-        User savedUser = lawyouUserRepository.save(user);
-
-        return SignupResponse.builder()
-                .userId(savedUser.getId())
-                .email(savedUser.getEmail())
-                .firstName(savedUser.getFirstName())
-                .lastName(savedUser.getLastName())
-                .role(savedUser.getRole())
-                .message("Client account created successfully")
-                .build();
-    }
-
-    @Override
-    public SignupResponse signupLawyer(LawyerSignupRequest request) {
-        // Validate email doesn't exist
-        if (lawyouUserRepository.existsByEmail(request.getEmail())) {
-            throw new ResponseException("Email already registered");
-        }
-
-        User user = new User();
-        user.setFirstName(request.getFirstName());
-        user.setLastName(request.getLastName());
-        user.setEmail(request.getEmail().toLowerCase());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setPhoneNumber(request.getPhoneNumber());
-        user.setRole(UserRole.LAWYER);
-        
-        // Lawyer specific - just bare minimum
-        user.setBarNumber(request.getBarNumber());
-        user.setSpecialization(request.getSpecialization());
-        user.setIsVerified(false); // Needs admin verification
-        user.setRating(0.0);
-        user.setTotalCases(0);
-        user.setIsActive(true);
-
-        User savedUser = lawyouUserRepository.save(user);
-
-        return SignupResponse.builder()
-                .userId(savedUser.getId())
-                .email(savedUser.getEmail())
-                .firstName(savedUser.getFirstName())
-                .lastName(savedUser.getLastName())
-                .role(savedUser.getRole())
-                .message("Lawyer account created successfully. Complete your profile to get verified.")
-                .isVerified(false)
-                .build();
-    }
-
-    @Override
-    public SignupResponse signupStudent(StudentSignupRequest request) {
-        // Validate email doesn't exist
-        if (lawyouUserRepository.existsByEmail(request.getEmail())) {
-            throw new ResponseException("Email already registered");
-        }
-
-        User user = new User();
-        user.setFirstName(request.getFirstName());
-        user.setLastName(request.getLastName());
-        user.setEmail(request.getEmail().toLowerCase());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setPhoneNumber(request.getPhoneNumber());
-        user.setRole(UserRole.STUDENT);
-        
-        // Student specific
-        user.setUniversity(request.getUniversity());
-        user.setCourse(request.getCourse());
-        user.setIsActive(true);
-
-        User savedUser = lawyouUserRepository.save(user);
-
-        return SignupResponse.builder()
-                .userId(savedUser.getId())
-                .email(savedUser.getEmail())
-                .firstName(savedUser.getFirstName())
-                .lastName(savedUser.getLastName())
-                .role(savedUser.getRole())
-                .message("Student account created successfully")
-                .build();
-    }
 }

@@ -28,6 +28,7 @@ public class ProfileResponse {
     // Lawyer specific
     private String barNumber;
     private String specialization;
+    private Integer yearsOfExperience;
     private Boolean isVerified;
     private Double rating;
     private Integer totalCases;
@@ -35,11 +36,13 @@ public class ProfileResponse {
     // Student specific
     private String university;
     private String course;
+    private String yearOfStudy;
+    private String expectedGraduation;
     
-    // Employee specific
-    private String employeeId;
-    private String department;
-    private String designation;
+    // Common profile
+    private String bio;
+    private String profilePicture;
+    private String linkedinUrl;
     
     // Status
     private Boolean isActive;

@@ -4,6 +4,7 @@ import com.lawyou.dashboard.exception.ResponseException;
 import com.lawyou.dashboard.model.dto.Request.CompleteProfileRequest;
 import com.lawyou.dashboard.model.dto.Response.ProfileResponse;
 import com.lawyou.dashboard.model.entity.User;
+import com.lawyou.dashboard.model.enums.UserRole;
 import com.lawyou.dashboard.repository.LawyouUserRepository;
 import com.lawyou.dashboard.service.ProfileService;
 import lombok.RequiredArgsConstructor;
@@ -57,28 +58,52 @@ public class ProfileServiceImpl implements ProfileService {
             user.setZipCode(request.getZipCode());
         }
         
+        // Common profile fields
+        if (request.getBio() != null) {
+            user.setBio(request.getBio());
+        }
+        if (request.getProfilePicture() != null) {
+            user.setProfilePicture(request.getProfilePicture());
+        }
+        if (request.getLinkedinUrl() != null) {
+            user.setLinkedinUrl(request.getLinkedinUrl());
+        }
+        
         // Role-specific updates
-        switch (user.getRole()) {
-            case LAWYER:
-                // Lawyers can add additional specializations
-                if (request.getAdditionalSpecializations() != null) {
-                    String currentSpec = user.getSpecialization();
+        if (user.getRole() == UserRole.LAWYER) {
+            // Lawyer specific fields
+            if (request.getBarNumber() != null) {
+                user.setBarNumber(request.getBarNumber());
+            }
+            if (request.getSpecialization() != null) {
+                user.setSpecialization(request.getSpecialization());
+            }
+            if (request.getYearsOfExperience() != null) {
+                user.setYearsOfExperience(request.getYearsOfExperience());
+            }
+            // Additional specializations append to existing
+            if (request.getAdditionalSpecializations() != null) {
+                String currentSpec = user.getSpecialization();
+                if (currentSpec != null && !currentSpec.isEmpty()) {
                     user.setSpecialization(currentSpec + ", " + request.getAdditionalSpecializations());
+                } else {
+                    user.setSpecialization(request.getAdditionalSpecializations());
                 }
-                break;
-                
-            case EMPLOYEE:
-                if (request.getDepartment() != null) {
-                    user.setDepartment(request.getDepartment());
-                }
-                if (request.getDesignation() != null) {
-                    user.setDesignation(request.getDesignation());
-                }
-                break;
-                
-            default:
-                // CLIENT and STUDENT don't need special handling
-                break;
+            }
+        } else if (user.getRole() == UserRole.STUDENT) {
+            // Student specific fields
+            if (request.getUniversity() != null) {
+                user.setUniversity(request.getUniversity());
+            }
+            if (request.getCourse() != null) {
+                user.setCourse(request.getCourse());
+            }
+            if (request.getYearOfStudy() != null) {
+                user.setYearOfStudy(request.getYearOfStudy());
+            }
+            if (request.getExpectedGraduation() != null) {
+                user.setExpectedGraduation(request.getExpectedGraduation());
+            }
         }
         
         User updatedUser = lawyouUserRepository.save(user);
@@ -111,14 +136,17 @@ public class ProfileServiceImpl implements ProfileService {
                 .zipCode(user.getZipCode())
                 .barNumber(user.getBarNumber())
                 .specialization(user.getSpecialization())
+                .yearsOfExperience(user.getYearsOfExperience())
                 .isVerified(user.getIsVerified())
                 .rating(user.getRating())
                 .totalCases(user.getTotalCases())
                 .university(user.getUniversity())
                 .course(user.getCourse())
-                .employeeId(user.getEmployeeId())
-                .department(user.getDepartment())
-                .designation(user.getDesignation())
+                .yearOfStudy(user.getYearOfStudy())
+                .expectedGraduation(user.getExpectedGraduation())
+                .bio(user.getBio())
+                .profilePicture(user.getProfilePicture())
+                .linkedinUrl(user.getLinkedinUrl())
                 .isActive(user.getIsActive())
                 .isProfileComplete(isProfileComplete)
                 .build();
@@ -136,8 +164,6 @@ public class ProfileServiceImpl implements ProfileService {
                 return user.getBarNumber() != null && user.getSpecialization() != null;
             case STUDENT:
                 return user.getUniversity() != null && user.getCourse() != null;
-            case EMPLOYEE:
-                return user.getDepartment() != null && user.getDesignation() != null;
             case CLIENT:
                 return true; // Clients only need location
             default:

@@ -3,7 +3,8 @@ package com.lawyou.dashboard.config.context;
 import lombok.*;
 
 @Builder
-@Data
+@Getter
+@Setter
 @ToString
 @AllArgsConstructor
 @NoArgsConstructor
@@ -23,19 +24,23 @@ public class RequestContext {
     }
 
     public static String getGeoLocation() {
-        return getCurrentContext().getGeoLocation();
+        RequestContext context = getCurrentContext();
+        return context.geoLocation;
     }
 
     public static String getEmail() {
-        return getCurrentContext().getEmail();
+        RequestContext context = getCurrentContext();
+        return context.email;
     }
 
     public static void setGeoLocation(String geoLocation) {
-        getCurrentContext().setGeoLocation(geoLocation);
+        RequestContext context = getCurrentContext();
+        context.geoLocation = geoLocation;
     }
 
     public static void setEmail(String email) {
-        getCurrentContext().setEmail(email);
+        RequestContext context = getCurrentContext();
+        context.email = email;
     }
 
 }

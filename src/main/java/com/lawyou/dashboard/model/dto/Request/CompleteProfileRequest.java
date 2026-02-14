@@ -18,21 +18,20 @@ public class CompleteProfileRequest {
     private String address;
     private String zipCode;
     
-    // Lawyer additional fields (if lawyer)
+    // Lawyer fields
+    private String barNumber;
+    private String specialization;
+    private Integer yearsOfExperience;
     private String additionalSpecializations;
-    private String licenseDocument; // URL or path after upload
     
-    // Student additional fields (if student)
+    // Student fields
+    private String university;
+    private String course;
     private String yearOfStudy;
     private String expectedGraduation;
     
-    // Employee additional fields (if employee)
-    private String department;
-    private String designation;
-    private String joiningDate;
-    
     // Common profile fields
-    private String profilePicture; // URL or path after upload
     private String bio;
+    private String profilePicture;
     private String linkedinUrl;
 }

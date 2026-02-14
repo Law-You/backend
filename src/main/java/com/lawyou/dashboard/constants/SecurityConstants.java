@@ -5,6 +5,7 @@ import java.util.List;
 public class SecurityConstants {
     public static final List<String> EXCLUDED_URLS = List.of(
             "/api/v1/auth/**",
+            "/api/v1/threads/**",
             "/api/lawyers/**",
             "/api/bookings/**",
             "/api/consultations/**",

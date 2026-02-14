@@ -39,9 +39,9 @@ public class ProfileController {
 
     /**
      * Complete user profile with additional details
-     * PUT /api/v1/profile/complete
+     * POST /api/v1/profile/complete
      */
-    @PutMapping("/complete")
+    @PostMapping("/complete")
     public ResponseEntity<BaseResponse<ProfileResponse>> completeProfile(
             Authentication authentication,
             @Valid @RequestBody CompleteProfileRequest request) {

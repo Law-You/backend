@@ -15,11 +15,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class SignupRequest {
     
-    // Required for all users
-    @NotBlank(message = "First name is required")
-    private String firstName;
-    
-    @NotBlank(message = "Last name is required")
+    // Name fields (flexible - can use either name OR firstName+lastName)
+    private String name; // Single name field (will be split into firstName/lastName)
+    private String firstName; // Or use separate fields
     private String lastName;
     
     @NotBlank(message = "Email is required")
@@ -27,8 +25,6 @@ public class SignupRequest {
     private String email;
     
     @NotBlank(message = "Password is required")
-    @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])(?=\\S+$).{8,}$",
-            message = "Password must be at least 8 characters with uppercase, lowercase, number and special character")
     private String password;
     
     @NotBlank(message = "Phone number is required")
@@ -47,6 +43,7 @@ public class SignupRequest {
     // Lawyer specific fields
     private String barNumber;
     private String specialization;
+    private Integer yearsOfExperience;
     
     // Student specific fields
     private String university;

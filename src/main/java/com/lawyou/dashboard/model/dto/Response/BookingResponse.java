@@ -1,7 +1,5 @@
 package com.lawyou.dashboard.model.dto.Response;
-
 import com.lawyou.dashboard.model.enums.BookingStatus;
-import com.lawyou.dashboard.model.enums.PaymentStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -39,7 +37,6 @@ public class BookingResponse {
     @AllArgsConstructor
     public static class PaymentInfo {
         private Long paymentId;
-        private PaymentStatus status;
         private String transactionId;
         private LocalDateTime paidAt;
     }

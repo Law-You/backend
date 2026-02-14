@@ -7,7 +7,6 @@ import com.lawyou.dashboard.model.enums.BookingStatus;
 import com.lawyou.dashboard.model.enums.UserRole;
 import com.lawyou.dashboard.repository.BookingRepository;
 import com.lawyou.dashboard.repository.LawyouUserRepository;
-import com.lawyou.dashboard.repository.PaymentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,9 +24,6 @@ public class BookingService {
 
     @Autowired
     private LawyouUserRepository userRepository;
-
-    @Autowired
-    private PaymentRepository paymentRepository;
 
     private static final Double COMMISSION_PERCENTAGE = 10.0; // 10% commission
 
@@ -174,19 +170,6 @@ public class BookingService {
                 .clientContactReleased(booking.getClientContactReleased())
                 .lawyerContactReleased(booking.getLawyerContactReleased())
                 .createdAt(booking.getCreatedAt());
-
-        // Add payment info if exists
-        Optional<Payment> payment = paymentRepository.findByBooking(booking);
-        if (payment.isPresent()) {
-            Payment p = payment.get();
-            BookingResponse.PaymentInfo paymentInfo = BookingResponse.PaymentInfo.builder()
-                    .paymentId(p.getId())
-                    .status(p.getStatus())
-                    .transactionId(p.getTransactionId())
-                    .paidAt(p.getPaidAt())
-                    .build();
-            builder.paymentInfo(paymentInfo);
-        }
 
         return builder.build();
     }

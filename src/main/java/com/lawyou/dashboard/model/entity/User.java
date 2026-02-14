@@ -48,6 +48,7 @@ public class User {
     // Lawyer specific fields
     private String barNumber;
     private String specialization;
+    private Integer yearsOfExperience;
     private Boolean isVerified = false;
     private Double rating;
     private Integer totalCases;
@@ -55,11 +56,13 @@ public class User {
     // Student specific fields
     private String university;
     private String course;
-
-    // Employee specific fields
-    private String employeeId;
-    private String department;
-    private String designation;
+    private String yearOfStudy;
+    private String expectedGraduation;
+    
+    // Common profile fields
+    private String bio;
+    private String profilePicture;
+    private String linkedinUrl;
     
     // Sub-role for granular permissions (optional)
     private String subRole;

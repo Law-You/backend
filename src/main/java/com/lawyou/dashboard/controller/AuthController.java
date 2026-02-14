@@ -40,8 +40,14 @@ public class AuthController {
     }
 
     /**
-     * Generic signup - accepts any role
+     * Unified signup - accepts any role (CLIENT, LAWYER, STUDENT)
      * POST /api/v1/auth/signup
+     * 
+     * Required fields: firstName, lastName, email, password, phoneNumber, role
+     * Optional fields based on role:
+     *   - LAWYER: barNumber, specialization
+     *   - STUDENT: university, course
+     *   - All roles: city, state, country, address, zipCode
      */
     @PostMapping("/signup")
     public ResponseEntity<BaseResponse<SignupResponse>> signup(
@@ -50,57 +56,6 @@ public class AuthController {
             SignupResponse response = authService.signup(signupRequest);
             return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new BaseResponse<>("SUCCESS", 201, "Account created successfully", response));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(new BaseResponse<>("ERROR", 400, e.getMessage(), null));
-        }
-    }
-
-    /**
-     * Client signup - simplified for clients
-     * POST /api/v1/auth/signup/client
-     */
-    @PostMapping("/signup/client")
-    public ResponseEntity<BaseResponse<SignupResponse>> signupClient(
-            @Valid @RequestBody ClientSignupRequest request) {
-        try {
-            SignupResponse response = authService.signupClient(request);
-            return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new BaseResponse<>("SUCCESS", 201, "Client account created successfully", response));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(new BaseResponse<>("ERROR", 400, e.getMessage(), null));
-        }
-    }
-
-    /**
-     * Lawyer signup - includes bar number and specialization
-     * POST /api/v1/auth/signup/lawyer
-     */
-    @PostMapping("/signup/lawyer")
-    public ResponseEntity<BaseResponse<SignupResponse>> signupLawyer(
-            @Valid @RequestBody LawyerSignupRequest request) {
-        try {
-            SignupResponse response = authService.signupLawyer(request);
-            return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new BaseResponse<>("SUCCESS", 201, "Lawyer account created. Awaiting verification.", response));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(new BaseResponse<>("ERROR", 400, e.getMessage(), null));
-        }
-    }
-
-    /**
-     * Student signup - includes university and course
-     * POST /api/v1/auth/signup/student
-     */
-    @PostMapping("/signup/student")
-    public ResponseEntity<BaseResponse<SignupResponse>> signupStudent(
-            @Valid @RequestBody StudentSignupRequest request) {
-        try {
-            SignupResponse response = authService.signupStudent(request);
-            return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new BaseResponse<>("SUCCESS", 201, "Student account created successfully", response));
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(new BaseResponse<>("ERROR", 400, e.getMessage(), null));
